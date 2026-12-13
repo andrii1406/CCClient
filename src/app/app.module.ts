@@ -5,7 +5,7 @@ import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import { NavigationComponent } from './components/navigation/navigation.component';
-import {HttpClientModule} from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import {httpInterceptorProviders} from "./services/jwt/auth-interceptor";
 import { MainComponent } from './components/main/main.component';
 import {registerLocaleData} from "@angular/common";
@@ -13,27 +13,20 @@ import localeFr from '@angular/common/locales/fr';
 import { NavKeyDownDirective } from './directives/nav-key-down.directive';
 registerLocaleData(localeFr);
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    MainComponent,
-    NavigationComponent,
-    NavKeyDownDirective,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    ReactiveFormsModule,
-    NgbModule,
-    FormsModule,
-  ],
-  providers: [
-    {provide: LOCALE_ID, useValue: "fr-FR"},
-    httpInterceptorProviders,
-  ],
-  exports: [
-  ],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        MainComponent,
+        NavigationComponent,
+        NavKeyDownDirective,
+    ],
+    exports: [],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        ReactiveFormsModule,
+        NgbModule,
+        FormsModule], providers: [
+        { provide: LOCALE_ID, useValue: "fr-FR" },
+        httpInterceptorProviders,
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule { }

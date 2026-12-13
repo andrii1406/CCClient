@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders} from "@angular/common/http";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 import {BehaviorSubject, catchError, Observable, of, tap, throwError} from "rxjs";
 import {JwtResponse} from "../../model/jwt/jwt-response";
 import {AuthLoginInfo} from "../../model/jwt/login-info";

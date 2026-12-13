@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {catchError, Observable, tap} from "rxjs";
-import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import {ErrorService} from "../services/error/error.service";
 import {PrOperationsModel} from "./pr_operations.model";
 import {environment} from "../../environments/environment";
