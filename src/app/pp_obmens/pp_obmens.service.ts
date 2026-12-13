@@ -3,6 +3,7 @@ import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
 import {ErrorService} from "../services/error/error.service";
 import {catchError, Observable, tap} from "rxjs";
 import {PpObmensModel} from "./pp_obmens.model";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class PpObmensService {
 
   private _ppObLocal: PpObmensModel[] = []
   private _krsObLocal: PpObmensModel[] = []
-  private url = 'http://localhost:8080/api/v1/obmen'
+  private url = `${environment.serverUrl}api/v1/obmen`
 
   constructor(
     private http: HttpClient,

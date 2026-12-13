@@ -5,6 +5,7 @@ import {ErrorService} from "../services/error/error.service";
 import {PrOperationsService} from "../pr_operations/pr_operations.service";
 import {CurrenciesService} from "../currencies/currencies.service";
 import {PrihRashModel} from "./prih-rash.model";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class PrihRashService {
 
   private _prihLocal: PrihRashModel[] = []
   private _rashLocal: PrihRashModel[] = []
-  private url = 'http://localhost:8080/api/v1/prihrash'
+  private url = `${environment.serverUrl}api/v1/prihrash`
 
   constructor(
     private http: HttpClient,
@@ -43,25 +44,27 @@ export class PrihRashService {
       params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('createPrihRash'))
     )
   }
 
   update(updValue: PrihRashModel): Observable<HttpResponse<PrihRashModel>> {
     return this.http.put<PrihRashModel>(`${this.url}/${updValue.id}`, updValue, {
+      params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('updatePrihRash'))
     )
   }
 
   delete(id: number | undefined | null): Observable<HttpResponse<PrihRashModel>> {
     return this.http.delete<PrihRashModel>(`${this.url}/${id}`,{
+      params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('deletePrihRash'))
     )
   }

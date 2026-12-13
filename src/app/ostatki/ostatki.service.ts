@@ -4,6 +4,7 @@ import {ErrorService} from "../services/error/error.service";
 import {catchError, Observable, tap} from "rxjs";
 import {OstatkiModel} from "./ostatki.model";
 import {CurrenciesService} from "../currencies/currencies.service";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ import {CurrenciesService} from "../currencies/currencies.service";
 export class OstatkiService {
 
   private _ostatkiLocal: OstatkiModel[] = []
-  private url = 'http://localhost:8080/api/v1/ostatki'
+  private url = `${environment.serverUrl}api/v1/ostatki`
 
   constructor(
     private http: HttpClient,

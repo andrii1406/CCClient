@@ -6,6 +6,7 @@ import {KursesModel} from "./kurses.model";
 import {CurrenciesService} from "../currencies/currencies.service";
 import {CurrenciesModel} from "../currencies/currencies.model";
 import {PpObmensService} from "../pp_obmens/pp_obmens.service";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,7 @@ export class KursesService {
   private _kurses2Local: KursesModel[] = []
   private _kurses3Local: CurrenciesModel[] = []
 
-  private url = 'http://localhost:8080/api/v1/kurses'
+  private url = `${environment.serverUrl}api/v1/kurses`
 
   constructor(
     private http: HttpClient,

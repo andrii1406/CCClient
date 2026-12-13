@@ -6,7 +6,7 @@ import {AuthLoginInfo} from "../../model/jwt/login-info";
 import {SignUpInfo} from "../../model/jwt/signup-info";
 import {Router} from "@angular/router";
 import {TokenStorageService} from "./token-storage.service";
-import {KursesService} from "../../kurses/kurses.service";
+import {environment} from "../../../environments/environment";
 
 const httpOptions = {
   headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -22,8 +22,8 @@ export class AuthService {
   errorMessage$ = new BehaviorSubject<string>('')
   isLoggedIn$ = new BehaviorSubject<boolean>(false)
 
-  private loginUrl = 'http://localhost:8080/api/v1/auth/signin'
-  private signupUrl = 'http://localhost:8080/api/v1/auth/signup'
+  private loginUrl = `${environment.serverUrl}api/v1/auth/signin`
+  private signupUrl = `${environment.serverUrl}api/v1/auth/signup`
 
 
   constructor(private router: Router,

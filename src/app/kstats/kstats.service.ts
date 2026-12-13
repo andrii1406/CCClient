@@ -6,6 +6,7 @@ import {ErrorService} from "../services/error/error.service";
 import {LoginParamsService} from "../services/login-params/login-params.service";
 import {KstatsFilialsModel} from "../kstats_filials/kstats_filials.model";
 import {KstatsFilialsService} from "../kstats_filials/kstats_filials.service";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ import {KstatsFilialsService} from "../kstats_filials/kstats_filials.service";
 export class KstatsService {
 
   private _kstatsLocal: KstatsModel[] = []
-  private url = 'http://localhost:8080/api/v1/kstat'
+  private url = `${environment.serverUrl}api/v1/kstat`
 
   constructor(
     private http: HttpClient,

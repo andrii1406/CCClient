@@ -3,6 +3,7 @@ import {catchError, Observable, tap} from "rxjs";
 import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
 import {ErrorService} from "../services/error/error.service";
 import {PrOperationsModel} from "./pr_operations.model";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ import {PrOperationsModel} from "./pr_operations.model";
 export class PrOperationsService {
 
   private _prOpLocal: PrOperationsModel[] = []
-  private url = 'http://localhost:8080/api/v1/operation'
+  private url = `${environment.serverUrl}api/v1/operation`
 
   constructor(
     private http: HttpClient,

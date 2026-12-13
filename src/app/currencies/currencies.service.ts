@@ -3,6 +3,7 @@ import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
 import {catchError, Observable, tap} from "rxjs";
 import {ErrorService} from "../services/error/error.service";
 import {CurrenciesModel} from "./currencies.model";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class CurrenciesService {
 
   private _prVlLocal: CurrenciesModel[] = []
   private _ppVlLocal: CurrenciesModel[] = []
-  private url = 'http://localhost:8080/api/v1/currency'
+  private url = `${environment.serverUrl}api/v1/currency`
 
   constructor(
     private http: HttpClient,

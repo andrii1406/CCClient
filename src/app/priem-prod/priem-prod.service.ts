@@ -5,6 +5,7 @@ import {PriemProdModel} from "./priem-prod.model";
 import {catchError, Observable, tap} from "rxjs";
 import {CurrenciesService} from "../currencies/currencies.service";
 import {PpObmensService} from "../pp_obmens/pp_obmens.service";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class PriemProdService {
 
   private _priemLocal: PriemProdModel[] = []
   private _prodLocal: PriemProdModel[] = []
-  private url = 'http://localhost:8080/api/v1/priemprod'
+  private url = `${environment.serverUrl}api/v1/priemprod`
 
   constructor(
     private http: HttpClient,
@@ -43,7 +44,7 @@ export class PriemProdService {
       params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('createPriemProd'))
     )
   }
@@ -75,18 +76,20 @@ export class PriemProdService {
 
   update(updValue: PriemProdModel): Observable<HttpResponse<PriemProdModel>> {
     return this.http.put<PriemProdModel>(`${this.url}/${updValue.id}`, updValue, {
+      params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('updatePriemProd'))
     )
   }
 
   delete(id: number | undefined | null): Observable<HttpResponse<PriemProdModel>> {
     return this.http.delete<PriemProdModel>(`${this.url}/${id}`,{
+      params: new HttpParams({}),
       observe: "response"
     }).pipe(
-      tap((httpResponse) => {}),
+      tap(() => {}),
       catchError(this.es.handleError<any>('deletePriemProd'))
     )
   }

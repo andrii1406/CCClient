@@ -5,6 +5,7 @@ import {catchError, Observable, tap} from "rxjs";
 import {KstatsFilialsModel} from "../kstats_filials/kstats_filials.model";
 import {KstatsFilialsService} from "../kstats_filials/kstats_filials.service";
 import {FilialsModel} from "./filials.model";
+import {environment} from "../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ import {FilialsModel} from "./filials.model";
 export class FilialsService {
 
   private _filialsLocal: FilialsModel[] = []
-  private url = 'http://localhost:8080/api/v1/filial'
+  private url = `${environment.serverUrl}api/v1/filial`
 
   constructor(
     private http: HttpClient,

@@ -88,8 +88,8 @@ export class PrihRashComponent {
     { headerName: 'Дата', field: prField[4], valueFormatter: params => params.value.toLocaleString() }
   ]
 
-  public pColumnDefs: ColDef[] = []
-  public rColumnDefs: ColDef[] = []
+  public prihColumnDefs: ColDef[] = []
+  public rashColumnDefs: ColDef[] = []
 
   public prDefaultColDef: ColDef = {
     editable: false,
@@ -100,8 +100,8 @@ export class PrihRashComponent {
     minWidth: 50
   }
 
-  public pDefaultColDef:ColDef = {...this.prDefaultColDef}
-  public rDefaultColDef:ColDef = {...this.prDefaultColDef}
+  public prihDefaultColDef:ColDef = <ColDef>{...this.prDefaultColDef}
+  public rashDefaultColDef:ColDef = <ColDef>{...this.prDefaultColDef}
 
   @ViewChild('prihGrid') pGridRef: ElementRef | undefined
   @ViewChild('rashGrid') rGridRef: ElementRef | undefined
@@ -132,10 +132,10 @@ export class PrihRashComponent {
 
   ngOnInit() {
     this.prColumnDefs.forEach((value) => {
-      this.pColumnDefs.push({...value})
-      this.rColumnDefs.push({...value})
+      this.prihColumnDefs.push({...value})
+      this.rashColumnDefs.push({...value})
     })
-    this.rColumnDefs[0].headerName = 'Расход'
+    this.rashColumnDefs[0].headerName = 'Расход'
 
     //обработчик события изменения режима формы
     this.prNewRec.mode$.subscribe((value) => {
