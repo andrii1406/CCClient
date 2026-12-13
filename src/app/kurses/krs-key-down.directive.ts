@@ -9,7 +9,8 @@ import {
 import {CurrenciesService} from "../currencies/currencies.service";
 
 @Directive({
-  selector: '[krsKeyDownDirective]'
+    selector: '[krsKeyDownDirective]',
+    standalone: false
 })
 export class KrsKeyDownDirective {
 

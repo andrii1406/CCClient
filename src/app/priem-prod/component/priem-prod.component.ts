@@ -37,9 +37,10 @@ import {PpObmensModel} from "../../pp_obmens/pp_obmens.model";
 import {PriemProdModel} from "../priem-prod.model";
 
 @Component({
-  selector: 'app-component',
-  templateUrl: './priem-prod.component.html',
-  styleUrls: ['./priem-prod.component.scss']
+    selector: 'app-component',
+    templateUrl: './priem-prod.component.html',
+    styleUrls: ['./priem-prod.component.scss'],
+    standalone: false
 })
 export class PriemProdComponent {
 

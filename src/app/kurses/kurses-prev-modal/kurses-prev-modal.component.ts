@@ -3,9 +3,10 @@ import {KursesModel} from "../kurses.model";
 import {CurrenciesModel} from "../../currencies/currencies.model";
 
 @Component({
-  selector: 'kurses-prev-modal',
-  templateUrl: './kurses-prev-modal.component.html',
-  styleUrls: ['./kurses-prev-modal.component.scss']
+    selector: 'kurses-prev-modal',
+    templateUrl: './kurses-prev-modal.component.html',
+    styleUrls: ['./kurses-prev-modal.component.scss'],
+    standalone: false
 })
 export class KursesPrevModalComponent {
 

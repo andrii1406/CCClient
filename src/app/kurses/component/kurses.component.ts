@@ -12,9 +12,10 @@ import {PpObmensModel} from "../../pp_obmens/pp_obmens.model";
 import {KursesPrevModalComponent} from "../kurses-prev-modal/kurses-prev-modal.component";
 
 @Component({
-  selector: 'app-kurses',
-  templateUrl: './kurses.component.html',
-  styleUrls: ['./kurses.component.scss']
+    selector: 'app-kurses',
+    templateUrl: './kurses.component.html',
+    styleUrls: ['./kurses.component.scss'],
+    standalone: false
 })
 export class KursesComponent {
 

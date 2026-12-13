@@ -9,9 +9,10 @@ import {CurrenciesService} from 'src/app/currencies/currencies.service';
 import {CurrenciesModel} from "../../currencies/currencies.model";
 
 @Component({
-  selector: 'app-ostatki',
-  templateUrl: './ostatki.component.html',
-  styleUrls: ['./ostatki.component.scss']
+    selector: 'app-ostatki',
+    templateUrl: './ostatki.component.html',
+    styleUrls: ['./ostatki.component.scss'],
+    standalone: false
 })
 export class OstatkiComponent {
 

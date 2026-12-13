@@ -2,7 +2,8 @@ import {Directive, ElementRef, HostListener, Input} from '@angular/core';
 import {Enter, isKey_Enter_Escape, isKey_F1_F12_Enter_Escape} from "../localdata/keys";
 
 @Directive({
-  selector: '[navKeyDownDirective]'
+    selector: '[navKeyDownDirective]',
+    standalone: false
 })
 export class NavKeyDownDirective {
 

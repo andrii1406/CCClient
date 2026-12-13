@@ -40,9 +40,10 @@ import {PrihRashAg} from "../prih-rash.ag";
 import {PrihRashMapper} from "../prih-rash.mapper";
 
 @Component({
-  selector: 'app-prih-rash',
-  templateUrl: './prih-rash.component.html',
-  styleUrls: ['./prih-rash.component.scss'],
+    selector: 'app-prih-rash',
+    templateUrl: './prih-rash.component.html',
+    styleUrls: ['./prih-rash.component.scss'],
+    standalone: false
 })
 export class PrihRashComponent {
 

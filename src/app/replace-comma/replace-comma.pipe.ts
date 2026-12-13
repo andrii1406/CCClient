@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'replaceComma'
+    name: 'replaceComma',
+    standalone: false
 })
 export class ReplaceCommaPipe implements PipeTransform {
 
