@@ -71,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "CCClient:build:production"
+              "buildTarget": "CCClient:build:production"
             },
             "development": {
-              "browserTarget": "CCClient:build:development"
+              "buildTarget": "CCClient:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -82,7 +82,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "CCClient:build"
+            "buildTarget": "CCClient:build"
           }
         },
         "test": {
