@@ -50,83 +50,88 @@
     <div class="divRow">
       <label>Операция</label><br>
       <select formControlName="pr" #prList id="prList"
-              prKeyDownDirective [nextRef]="vlListRef"
-              [formCon]="formPrihRash.controls.pr"
-      >
-        <option *ngFor="let val of this.opService.pr_op" [ngValue]="val" >
-          {{val.opr}}
-        </option>
+        prKeyDownDirective [nextRef]="vlListRef"
+        [formCon]="formPrihRash.controls.pr"
+        >
+        @for (val of this.opService.pr_op; track val) {
+          <option [ngValue]="val" >
+            {{val.opr}}
+          </option>
+        }
       </select>
     </div>
 
     <div class="divRow">
       <label>Валюта</label><br>
       <select formControlName="vl" #vlList id="vlList"
-              prKeyDownDirective [prevRef]="prListRef" [nextRef]="smEditRef"
-              [formCon]="formPrihRash.controls.vl"
-      >
-        <option *ngFor="let val of this.crService.prVlLocal" [ngValue]="val">
-          {{val.vl}}
-        </option>
+        prKeyDownDirective [prevRef]="prListRef" [nextRef]="smEditRef"
+        [formCon]="formPrihRash.controls.vl"
+        >
+        @for (val of this.crService.prVlLocal; track val) {
+          <option [ngValue]="val">
+            {{val.vl}}
+          </option>
+        }
       </select>
     </div>
 
     <div class="divRow">
       <label>Сумма</label><br>
       <input formControlName="sm" type="text" autocomplete="off" #smEdit id="smEdit"
-             [ngClass]="{'input-has-error': formPrihRash.controls['sm'].invalid}"
-             prKeyDownDirective [prevRef]="prListRef" [nextRef]="ksListRef"
-             (focus)="onFocusSumPrimEdit(smEditRef)"
-      />
+        [ngClass]="{'input-has-error': formPrihRash.controls['sm'].invalid}"
+        prKeyDownDirective [prevRef]="prListRef" [nextRef]="ksListRef"
+        (focus)="onFocusSumPrimEdit(smEditRef)"
+        />
     </div>
 
     <div class="divRow">
       <label>Статья</label><br>
       <select formControlName="kf" #ksList id="ksList"
-              prKeyDownDirective [prevRef]="prListRef" [nextRef]="primEditRef"
-      >
-        <option *ngFor="let kf_item of kf" [ngValue]="kf_item">
-          {{kf_item.stat_cn}}
-        </option>
+        prKeyDownDirective [prevRef]="prListRef" [nextRef]="primEditRef"
+        >
+        @for (kf_item of kf; track kf_item) {
+          <option [ngValue]="kf_item">
+            {{kf_item.stat_cn}}
+          </option>
+        }
       </select>
     </div>
 
     <div class="divRow">
       <label>Примечание</label><br>
       <input formControlName="prim" type="text" autocomplete="off" #primEdit id="primEdit"
-             [ngClass]="{'input-has-error': formPrihRash.controls['prim'].invalid}"
-             prKeyDownDirective [prevRef]="prListRef" [nextRef]="submButtonRef" [nextRef2]="updButtonRef"
-             (focus)="onFocusSumPrimEdit(primEditRef)"
-      />
+        [ngClass]="{'input-has-error': formPrihRash.controls['prim'].invalid}"
+        prKeyDownDirective [prevRef]="prListRef" [nextRef]="submButtonRef" [nextRef2]="updButtonRef"
+        (focus)="onFocusSumPrimEdit(primEditRef)"
+        />
     </div>
 
-    <div class="divRow" *ngIf="this.prNewRec.getMode(); else UpdDelCancel">
-      <button
-        class="addBtn" type="submit" #submButton id="submButton"
-        [disabled]="formPrihRash.invalid"
-        prKeyDownDirective [prevRef]="prListRef"
-      >Внести</button>
-    </div>
-
-    <ng-template #UpdDelCancel>
+    @if (this.prNewRec.getMode()) {
+      <div class="divRow">
+        <button
+          class="addBtn" type="submit" #submButton id="submButton"
+          [disabled]="formPrihRash.invalid"
+          prKeyDownDirective [prevRef]="prListRef"
+        >Внести</button>
+      </div>
+    } @else {
       <button
         class="updBtn" type="button" #updButton id="updButton"
         [disabled]="formPrihRash.invalid" (click)="updateOperation()"
         prKeyDownDirective [prevRef]="prListRef"
       >Изменить</button>
-
       <button
         class="delBtn" type="button" #delButton id="delButton"
         (click)="deleteOperation()"
         prKeyDownDirective [prevRef]="prListRef"
       >&times;</button>
-
       <button
         class="cancBtn" type="button" #cancButton id="cancButton"
         (click)="cancel()"
         prKeyDownDirective [prevRef]="prListRef"
       >Отмена</button>
-    </ng-template>
+    }
+
 
   </div>
 </form>

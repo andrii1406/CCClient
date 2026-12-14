@@ -50,43 +50,47 @@
     <div class="divRow">
       <label>Операция</label><br>
       <select formControlName="pp" #ppList id="ppList"
-              ppKeyDownDirective [nextRef]="vlListRef"
-              [formCon]="formPriemProd.controls.pp"
-      >
-        <option *ngFor="let op_item of pp" [ngValue]="op_item" >
-          {{op_item.obm}}
-        </option>
+        ppKeyDownDirective [nextRef]="vlListRef"
+        [formCon]="formPriemProd.controls.pp"
+        >
+        @for (op_item of pp; track op_item) {
+          <option [ngValue]="op_item" >
+            {{op_item.obm}}
+          </option>
+        }
       </select>
     </div>
 
     <div class="divRow">
       <label>Валюта</label><br>
       <select formControlName="vl" #ppVlList id="ppVlList"
-              ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="smEditRef"
-              [formCon]="formPriemProd.controls.vl"
-      >
-        <option *ngFor="let val of crService.ppVlLocal" [ngValue]="val">
-          {{val.vl}}
-        </option>
+        ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="smEditRef"
+        [formCon]="formPriemProd.controls.vl"
+        >
+        @for (val of crService.ppVlLocal; track val) {
+          <option [ngValue]="val">
+            {{val.vl}}
+          </option>
+        }
       </select>
     </div>
 
     <div class="divRow">
       <label>Сумма</label><br>
       <input formControlName="sm" type="text" autocomplete="off" #ppSmEdit id="ppSmEdit"
-             [ngClass]="{'input-has-error': formPriemProd.controls['sm'].invalid}"
-             ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="krsEditRef"
-             (ngModelChange)="onSumKrsChange()" (focus)="onFocusSumEdit(smEditRef)"
-      />
+        [ngClass]="{'input-has-error': formPriemProd.controls['sm'].invalid}"
+        ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="krsEditRef"
+        (ngModelChange)="onSumKrsChange()" (focus)="onFocusSumEdit(smEditRef)"
+        />
     </div>
 
     <div class="divRow">
       <label>Курс</label><br>
       <input formControlName="krs" type="text" autocomplete="off" #ppKrsEdit id="ppKrsEdit"
-             [ngClass]="{'input-has-error': formPriemProd.controls['krs'].invalid}"
-             ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="submButtonRef" [nextRef2]="updButtonRef"
-             (ngModelChange)="onSumKrsChange()" (focus)="onFocusKrsEdit(krsEditRef)"
-      />
+        [ngClass]="{'input-has-error': formPriemProd.controls['krs'].invalid}"
+        ppKeyDownDirective [prevRef]="ppListRef" [nextRef]="submButtonRef" [nextRef2]="updButtonRef"
+        (ngModelChange)="onSumKrsChange()" (focus)="onFocusKrsEdit(krsEditRef)"
+        />
     </div>
 
     <div class="divRow">
@@ -96,33 +100,32 @@
       </div>
     </div>
 
-    <div class="divRow" *ngIf="this.ppNewRec.getMode(); else UpdDelCancel">
-      <button
-        class="addBtn" type="submit" #ppSubmButton id="ppSubmButton"
-        [disabled]="formPriemProd.invalid"
-        ppKeyDownDirective [prevRef]="ppListRef"
-      >Внести</button>
-    </div>
-
-    <ng-template #UpdDelCancel>
+    @if (this.ppNewRec.getMode()) {
+      <div class="divRow">
+        <button
+          class="addBtn" type="submit" #ppSubmButton id="ppSubmButton"
+          [disabled]="formPriemProd.invalid"
+          ppKeyDownDirective [prevRef]="ppListRef"
+        >Внести</button>
+      </div>
+    } @else {
       <button
         class="updBtn" type="button" #ppUpdButton id="ppUpdButton"
         [disabled]="formPriemProd.invalid" (click)="updateOperation()"
         ppKeyDownDirective [prevRef]="ppListRef"
       >Изменить</button>
-
       <button
         class="delBtn" type="button" #ppDelButton id="ppDelButton"
         (click)="deleteOperation()"
         ppKeyDownDirective [prevRef]="ppListRef"
       >&times;</button>
-
       <button
         class="cancBtn" type="button" #ppCancButton id="ppCancButton"
         (click)="cancel()"
         ppKeyDownDirective [prevRef]="ppListRef"
       >Отмена</button>
-    </ng-template>
+    }
+
 
   </div>
 </form>
