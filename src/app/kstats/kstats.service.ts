@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import {catchError, Observable, tap} from "rxjs";
 import {KstatsModel} from "./kstats.model";
 import {ErrorService} from "../services/error/error.service";

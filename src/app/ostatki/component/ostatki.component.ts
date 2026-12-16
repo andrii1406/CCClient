@@ -1,17 +1,19 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {LoginParamsService} from "../../services/login-params/login-params.service";
 import {OstatkiService} from "../ostatki.service";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {sumRegExp} from "../../localdata/patterns";
 import {OstatkiModel} from "../ostatki.model";
 import {FocusService} from "../../services/focus/focus.service";
-import {CurrenciesService} from 'src/app/currencies/currencies.service';
+import {CurrenciesService} from "../../currencies/currencies.service";
 import {CurrenciesModel} from "../../currencies/currencies.model";
 
 @Component({
-  selector: 'app-ostatki',
-  templateUrl: './ostatki.component.html',
-  styleUrls: ['./ostatki.component.scss']
+    selector: 'app-ostatki',
+    templateUrl: './ostatki.component.html',
+    styleUrls: ['./ostatki.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OstatkiComponent {
 

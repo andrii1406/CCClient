@@ -14,7 +14,8 @@ import {CurrenciesService} from "../currencies/currencies.service";
 import {PpObmensService} from "../pp_obmens/pp_obmens.service";
 
 @Directive({
-  selector: '[ppKeyDownDirective]'
+    selector: '[ppKeyDownDirective]',
+    standalone: false
 })
 export class PpKeyDownDirective {
 

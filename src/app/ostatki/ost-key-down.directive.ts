@@ -9,7 +9,8 @@ import {
 import {CurrenciesService} from "../currencies/currencies.service";
 
 @Directive({
-  selector: '[ostKeyDownDirective]'
+    selector: '[ostKeyDownDirective]',
+    standalone: false
 })
 export class OstKeyDownDirective {
 

@@ -1,15 +1,14 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {
   CellClickedEvent,
   CellFocusedEvent,
   CellKeyDownEvent,
   CellPosition,
-  ColDef, ColumnApi,
+  ColDef,
   FullWidthCellKeyDownEvent,
   GridApi,
   GridReadyEvent,
-  RowDoubleClickedEvent,
   SelectionChangedEvent,
   TabToNextCellParams
 } from "ag-grid-community";
@@ -40,9 +39,11 @@ import {PrihRashAg} from "../prih-rash.ag";
 import {PrihRashMapper} from "../prih-rash.mapper";
 
 @Component({
-  selector: 'app-prih-rash',
-  templateUrl: './prih-rash.component.html',
-  styleUrls: ['./prih-rash.component.scss'],
+    selector: 'app-prih-rash',
+    templateUrl: './prih-rash.component.html',
+    styleUrls: ['./prih-rash.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PrihRashComponent {
 
@@ -58,9 +59,6 @@ export class PrihRashComponent {
 
   private prihGridApi!: GridApi<PrihRashAg>
   private rashGridApi!: GridApi<PrihRashAg>
-
-  private prihColumnApi!: ColumnApi
-  private rashColumnApi!: ColumnApi
 
   private prihLastRowIndex: number | undefined
   private rashLastRowIndex: number | undefined
@@ -164,13 +162,11 @@ export class PrihRashComponent {
 
   onPrihGridReady(event: GridReadyEvent) {
     this.prihGridApi = event.api
-    this.prihColumnApi = event.columnApi
     this.RefreshGridData(0)
   }
 
   onRashGridReady(event: GridReadyEvent) {
     this.rashGridApi = event.api
-    this.rashColumnApi = event.columnApi
     this.RefreshGridData(1)
   }
 
@@ -266,8 +262,8 @@ export class PrihRashComponent {
       this.prService.readByPrAndNpoAndDt(0, this.lpService.npo, this.lpService.dtB, this.lpService.dtE).subscribe((httpResponse) => {
         if (httpResponse) {
           this.prihRowData = this.mpr.arrayToOut(this.prService.prih)
-          this.prihGridApi.setRowData(this.prihRowData)
-          this.gridService.autoSizeAll(this.prihColumnApi, true)
+          this.prihGridApi.setGridOption('rowData', this.prihRowData)
+          this.gridService.autoSizeAll(this.prihGridApi, true)
 
           if (api != undefined && row !== undefined && col !== undefined)
             this.gridService.FocusCell(api, row, col)
@@ -282,8 +278,8 @@ export class PrihRashComponent {
       this.prService.readByPrAndNpoAndDt(1, this.lpService.npo, this.lpService.dtB, this.lpService.dtE).subscribe((httpResponse) => {
         if (httpResponse) {
           this.rashRowData = this.mpr.arrayToOut(this.prService.rash)
-          this.rashGridApi.setRowData(this.rashRowData)
-          this.gridService.autoSizeAll(this.rashColumnApi, true)
+          this.rashGridApi.setGridOption('rowData', this.rashRowData)
+          this.gridService.autoSizeAll(this.rashGridApi, true)
 
           if (api != undefined && row !== undefined && col !== undefined)
             this.gridService.FocusCell(api, row, col)
@@ -299,10 +295,10 @@ export class PrihRashComponent {
   //начальная установка фокуса
   setFocus() {
     if(this.prihGridApi !== undefined && this.rashGridApi !== undefined) {
-      if (this.prihGridApi.getModel().getRowCount() > 0)
+      if (this.prihGridApi.getDisplayedRowCount() > 0)
         this.gridService.FocusCell(this.prihGridApi, GRID_END, this.focusCol)
       else {
-        if (this.rashGridApi.getModel().getRowCount() > 0)
+        if (this.rashGridApi.getDisplayedRowCount() > 0)
           this.gridService.FocusCell(this.rashGridApi, GRID_END, this.focusCol)
         else
           this.prListRef?.nativeElement.focus()
@@ -353,7 +349,7 @@ export class PrihRashComponent {
     if (isKey_F1_F2_Enter_Delete(ek)) {
       if (isKey_Enter_Delete(ek)) {
         if (e.ctrlKey) {
-          this.onRowDoubleClicked($event)
+          this.onRowDoubleClicked()
         }
 
         if (ek === Enter)
@@ -412,7 +408,7 @@ export class PrihRashComponent {
   }
 
   //двойной клик в гриде
-  onRowDoubleClicked(event: RowDoubleClickedEvent<PrihRashAg>) {
+  onRowDoubleClicked() {
     const lsr = <PrihRashAg>this.gridService.lastSelectedRow
     //корректная установка значения списка статей
     this.kf.forEach((value) => {if (value.id === lsr.kf.id) lsr.kf = value})

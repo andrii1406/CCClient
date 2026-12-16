@@ -1,27 +1,77 @@
 # CCClient
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.1.
+A web application built with **Angular 22**.
+
+## Requirements
+
+- Node.js 22.x
+- npm 10.x
+
+## Installation
+
+Clone the repository and install dependencies:
+
+```bash
+npm install
+```
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Run the development server:
 
-## Code scaffolding
+```bash
+npm start
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Navigate to `http://localhost:4200/`.
+
+The application automatically reloads when source files change.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+To build the application:
 
-## Running unit tests
+```bash
+npm run build
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Build artifacts are stored in the `dist/ccclient/` directory.
 
-## Running end-to-end tests
+## Watch mode
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+To build the application and watch for file changes:
+
+```bash
+npm run watch
+```
+
+## Unit tests
+
+Run unit tests using Karma:
+
+```bash
+npm test
+```
+
+## Project architecture
+
+- Angular 22
+- TypeScript 6
+- RxJS
+- Bootstrap 5
+- ng-bootstrap 21
+- AG Grid
+- Angular Router
+- Reactive Forms
+
+The application uses the NgModule-based architecture.
 
 ## Further help
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+For more information about Angular, see the [Angular documentation](https://angular.dev/).
+
+For Angular CLI commands:
+
+```bash
+npx ng help
+```

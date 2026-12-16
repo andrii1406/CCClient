@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {HttpClient, HttpParams, HttpResponse} from "@angular/common/http";
+import { HttpClient, HttpParams, HttpResponse } from "@angular/common/http";
 import {catchError, Observable, tap} from "rxjs";
 import {ErrorService} from "../services/error/error.service";
 import {CurrenciesModel} from "./currencies.model";

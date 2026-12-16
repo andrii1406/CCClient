@@ -14,7 +14,8 @@ import {CurrenciesService} from "../currencies/currencies.service";
 import {PrOperationsService} from "../pr_operations/pr_operations.service";
 
 @Directive({
-  selector: '[prKeyDownDirective]'
+    selector: '[prKeyDownDirective]',
+    standalone: false
 })
 export class PrKeyDownDirective {
 

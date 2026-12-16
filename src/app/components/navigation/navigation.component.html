@@ -3,20 +3,20 @@
   <ul>
     <form [formGroup]="formLogin" (ngSubmit)="onSubmit()">
       <input formControlName="username" type="text" autocomplete="off" placeholder="Логин"
-             #loginEdit id="loginEdit"
-             navKeyDownDirective [nextRef]="passwordEditRef" [nextRef2]="loginEditRef"/>
+        #loginEdit id="loginEdit"
+        navKeyDownDirective [nextRef]="passwordEditRef" [nextRef2]="loginEditRef"/>
       <input formControlName="password" type="password" autocomplete="off" placeholder="Пароль"
-             #passwordEdit id="passwordEdit"
-             navKeyDownDirective [nextRef]="filialEditRef" [nextRef2]="loginEditRef"/>
+        #passwordEdit id="passwordEdit"
+        navKeyDownDirective [nextRef]="filialEditRef" [nextRef2]="loginEditRef"/>
       <input formControlName="npo" class="input_num" type="text" autocomplete="off" placeholder="№"
-             #filialEdit id="filialEdit"
-             navKeyDownDirective [nextRef]="workDateRef" [nextRef2]="loginEditRef"/>
+        #filialEdit id="filialEdit"
+        navKeyDownDirective [nextRef]="workDateRef" [nextRef2]="loginEditRef"/>
       <input type="date" autocomplete="off" formControlName="dt"
-             #workDate id="workDate"
-             navKeyDownDirective [nextRef]="loginButtonRef" [nextRef2]="loginEditRef"/>
+        #workDate id="workDate"
+        navKeyDownDirective [nextRef]="loginButtonRef" [nextRef2]="loginEditRef"/>
 
       <button type="submit" #loginButton id="loginButton"
-              navKeyDownDirective [nextRef]="undefined" [nextRef2]="loginEditRef">
+        navKeyDownDirective [nextRef]="undefined" [nextRef2]="loginEditRef">
         {{!isLoggedIn ? 'Вход' : 'Выход'}}
       </button>
     </form>
@@ -32,14 +32,15 @@
     <li [hidden]="!isLoggedIn"><a routerLinkActive="act" routerLink="/vub" style="min-width: 6%">Выборка</a></li>
   </ul>
 
-  <div
-    style="text-align: center; color: red"
-    *ngIf="authService.errorMessage$ | async as error"
-  >
-    {{ error }}
-    <button
-      (click)="authService.errorMessage$.next('')"
-    >&times;</button>
-  </div>
+  @if (authService.errorMessage$ | async; as error) {
+    <div
+      style="text-align: center; color: red"
+      >
+      {{ error }}
+      <button
+        (click)="authService.errorMessage$.next('')"
+      >&times;</button>
+    </div>
+  }
 
 </nav>
