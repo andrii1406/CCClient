@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {ColumnApi, GridApi} from "ag-grid-community";
+import {GridApi} from "ag-grid-community";
 
 @Injectable()
 export class AgGridService<Model> {
@@ -46,27 +46,23 @@ export class AgGridService<Model> {
 
   //установить фокус в ячейку грида
   FocusCell(api: GridApi<Model> | null, row: number | undefined | null, col: string) {
-    if (api !== undefined && api !== null) {
-      if (api.getModel()) {
-        if (!api.getModel().isEmpty()) {
-          const rowCount = api.getModel().getRowCount()
-          if (row !== undefined && row !== null) {
-            let rowInd = row
-            if (row < 0) rowInd = 0
-            if (row >= rowCount) rowInd = rowCount - 1
-
-            api.forEachNode((node) => {
-              if (node.rowIndex === rowInd) {
-                //прокрутить вертикальный scroll
-                if (rowCount - 1 === rowInd) api.ensureIndexVisible(rowCount - 1)
-                //установить фокус в ячейку
-                api.setFocusedCell(rowInd, col)
-              }
-            })
-          }
-        }
-      }
+    if (api === null) {
+      return;
     }
+
+    const rowCount = api.getDisplayedRowCount();
+
+    if (rowCount === 0 || row === undefined || row === null) {
+      return;
+    }
+
+    let rowInd = row;
+
+    if (rowInd < 0) rowInd = 0;
+    if (rowInd >= rowCount) rowInd = rowCount - 1;
+
+    api.ensureIndexVisible(rowInd);
+    api.setFocusedCell(rowInd, col);
   }
 
   //выделить всю строку по выбранной ячейке
@@ -108,12 +104,14 @@ export class AgGridService<Model> {
   }
 
   //сделать ширину колонок по содержимому
-  autoSizeAll(columnApi: ColumnApi, skipHeader: boolean) {
+  autoSizeAll(api: GridApi<Model>, skipHeader: boolean) {
     const allColumnIds: string[] = [];
-    columnApi.getColumns()!.forEach((column) => {
-      allColumnIds.push(column.getId());
+
+    api.getColumns()?.forEach((column) => {
+      allColumnIds.push(column.getColId());
     });
-    columnApi.autoSizeColumns(allColumnIds, skipHeader);
+
+    api.autoSizeColumns(allColumnIds, skipHeader);
   }
 
 }

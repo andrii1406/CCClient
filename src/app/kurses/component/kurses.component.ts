@@ -1,4 +1,4 @@
-import {Component, ElementRef, ViewChild, ViewContainerRef} from '@angular/core';
+import {Component, ElementRef, ViewChild, ViewContainerRef, ChangeDetectionStrategy} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {krsRegExp} from "../../localdata/patterns";
 import {PpObmensService} from "../../pp_obmens/pp_obmens.service";
@@ -15,6 +15,7 @@ import {KursesPrevModalComponent} from "../kurses-prev-modal/kurses-prev-modal.c
     selector: 'app-kurses',
     templateUrl: './kurses.component.html',
     styleUrls: ['./kurses.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class KursesComponent {

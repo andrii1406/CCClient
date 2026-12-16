@@ -8,13 +8,16 @@
     [alwaysShowHorizontalScroll]="true"
     [alwaysShowVerticalScroll]="true"
     [defaultColDef]="prihDefaultColDef"
-    [rowMultiSelectWithClick]="false"
-    [rowSelection]="'single'"
+    [rowSelection]="{
+      mode: 'singleRow',
+      checkboxes: false,
+      enableClickSelection: true
+    }"
     (cellKeyDown)="agCellKeyDown($event)"
     (selectionChanged)="onPrihSelectionChanged($event)"
     (cellClicked)="onPrihCellClicked($event)"
     (gridReady)="onPrihGridReady($event)"
-    (rowDoubleClicked)="onRowDoubleClicked($event)"
+    (rowDoubleClicked)="onRowDoubleClicked()"
     (cellFocused)="onCellFocused($event)"
     [tabToNextCell]="tabToNextCell"
     prKeyDownDirective
@@ -31,13 +34,16 @@
     [alwaysShowHorizontalScroll]="true"
     [alwaysShowVerticalScroll]="true"
     [defaultColDef]="rashDefaultColDef"
-    [rowMultiSelectWithClick]="false"
-    [rowSelection]="'single'"
+    [rowSelection]="{
+      mode: 'singleRow',
+      checkboxes: false,
+      enableClickSelection: true
+    }"
     (cellKeyDown)="agCellKeyDown($event)"
     (selectionChanged)="onRashSelectionChanged($event)"
     (cellClicked)="onRashCellClicked($event)"
     (gridReady)="onRashGridReady($event)"
-    (rowDoubleClicked)="onRowDoubleClicked($event)"
+    (rowDoubleClicked)="onRowDoubleClicked()"
     (cellFocused)="onCellFocused($event)"
     [tabToNextCell]="tabToNextCell"
     prKeyDownDirective

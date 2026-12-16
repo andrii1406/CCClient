@@ -8,13 +8,16 @@
     [alwaysShowHorizontalScroll]="true"
     [alwaysShowVerticalScroll]="true"
     [defaultColDef]="priemDefaultColDef"
-    [rowMultiSelectWithClick]="false"
-    [rowSelection]="'single'"
+    [rowSelection]="{
+      mode: 'singleRow',
+      checkboxes: false,
+      enableClickSelection: true
+    }"
     (cellKeyDown)="agCellKeyDown($event)"
     (selectionChanged)="onPriemSelectionChanged($event)"
     (cellClicked)="onPriemCellClicked($event)"
     (gridReady)="onPriemGridReady($event)"
-    (rowDoubleClicked)="onRowDoubleClicked($event)"
+    (rowDoubleClicked)="onRowDoubleClicked()"
     (cellFocused)="onCellFocused($event)"
     [tabToNextCell]="tabToNextCell"
     ppKeyDownDirective
@@ -31,13 +34,16 @@
     [alwaysShowHorizontalScroll]="true"
     [alwaysShowVerticalScroll]="true"
     [defaultColDef]="prodDefaultColDef"
-    [rowMultiSelectWithClick]="false"
-    [rowSelection]="'single'"
+    [rowSelection]="{
+      mode: 'singleRow',
+      checkboxes: false,
+      enableClickSelection: true
+    }"
     (cellKeyDown)="agCellKeyDown($event)"
     (selectionChanged)="onProdSelectionChanged($event)"
     (cellClicked)="onProdCellClicked($event)"
     (gridReady)="onProdGridReady($event)"
-    (rowDoubleClicked)="onRowDoubleClicked($event)"
+    (rowDoubleClicked)="onRowDoubleClicked()"
     (cellFocused)="onCellFocused($event)"
     [tabToNextCell]="tabToNextCell"
     ppKeyDownDirective

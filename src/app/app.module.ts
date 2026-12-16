@@ -5,7 +5,7 @@ import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import { NavigationComponent } from './components/navigation/navigation.component';
-import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import {httpInterceptorProviders} from "./services/jwt/auth-interceptor";
 import { MainComponent } from './components/main/main.component';
 import {registerLocaleData} from "@angular/common";
@@ -27,6 +27,6 @@ registerLocaleData(localeFr);
         FormsModule], providers: [
         { provide: LOCALE_ID, useValue: "fr-FR" },
         httpInterceptorProviders,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
     ] })
 export class AppModule { }

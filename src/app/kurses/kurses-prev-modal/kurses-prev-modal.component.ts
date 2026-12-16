@@ -1,4 +1,4 @@
-import {Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
+import {Component, ElementRef, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {KursesModel} from "../kurses.model";
 import {CurrenciesModel} from "../../currencies/currencies.model";
 
@@ -6,6 +6,7 @@ import {CurrenciesModel} from "../../currencies/currencies.model";
     selector: 'kurses-prev-modal',
     templateUrl: './kurses-prev-modal.component.html',
     styleUrls: ['./kurses-prev-modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class KursesPrevModalComponent {

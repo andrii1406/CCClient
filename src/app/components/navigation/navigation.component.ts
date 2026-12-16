@@ -1,4 +1,4 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {AuthLoginInfo} from "../../model/jwt/login-info";
 import {AuthService} from "../../services/jwt/auth.service";
 import {TokenStorageService} from "../../services/jwt/token-storage.service";
@@ -17,6 +17,7 @@ import {KursesService} from "../../kurses/kurses.service";
     selector: 'app-navigation',
     templateUrl: './navigation.component.html',
     styleUrls: ['./navigation.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NavigationComponent {

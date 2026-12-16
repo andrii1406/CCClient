@@ -1,15 +1,14 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {
   CellClickedEvent,
   CellFocusedEvent,
   CellKeyDownEvent,
   CellPosition,
-  ColDef, ColumnApi,
+  ColDef,
   FullWidthCellKeyDownEvent,
   GridApi,
   GridReadyEvent,
-  RowDoubleClickedEvent,
   SelectionChangedEvent,
   TabToNextCellParams
 } from "ag-grid-community";
@@ -40,6 +39,7 @@ import {PriemProdModel} from "../priem-prod.model";
     selector: 'app-component',
     templateUrl: './priem-prod.component.html',
     styleUrls: ['./priem-prod.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PriemProdComponent {
@@ -56,9 +56,6 @@ export class PriemProdComponent {
 
   private priemGridApi!: GridApi<PriemProdModel>
   private prodGridApi!: GridApi<PriemProdModel>
-
-  private priemColumnApi!: ColumnApi
-  private prodColumnApi!: ColumnApi
 
   private priemLastRowIndex: number | undefined
   private prodLastRowIndex: number | undefined
@@ -159,13 +156,11 @@ export class PriemProdComponent {
 
   onPriemGridReady(event: GridReadyEvent) {
     this.priemGridApi = event.api
-    this.priemColumnApi = event.columnApi
     this.RefreshGridData(0)
   }
 
   onProdGridReady(event: GridReadyEvent) {
     this.prodGridApi = event.api
-    this.prodColumnApi = event.columnApi
     this.RefreshGridData(1)
   }
 
@@ -281,8 +276,8 @@ export class PriemProdComponent {
       this.ppService.readByPpAndNpAndDt(0, this.lpService.npo, this.lpService.dtB, this.lpService.dtE).subscribe((httpResponse) => {
         if (httpResponse) {
           this.priemRowData = this.ppService.priem
-          this.priemGridApi.setRowData(this.priemRowData)
-          this.gridService.autoSizeAll(this.priemColumnApi, false)
+          this.priemGridApi.setGridOption('rowData', this.priemRowData)
+          this.gridService.autoSizeAll(this.priemGridApi, false)
 
           if (api != undefined && row !== undefined && col !== undefined)
             this.gridService.FocusCell(api, row, col)
@@ -297,8 +292,8 @@ export class PriemProdComponent {
       this.ppService.readByPpAndNpAndDt(1, this.lpService.npo, this.lpService.dtB, this.lpService.dtE).subscribe((httpResponse) => {
         if (httpResponse) {
           this.prodRowData = this.ppService.prod
-          this.prodGridApi.setRowData(this.prodRowData)
-          this.gridService.autoSizeAll(this.prodColumnApi, false)
+          this.prodGridApi.setGridOption('rowData', this.prodRowData)
+          this.gridService.autoSizeAll(this.prodGridApi, false)
 
           if (api != undefined && row !== undefined && col !== undefined)
             this.gridService.FocusCell(api, row, col)
@@ -314,10 +309,10 @@ export class PriemProdComponent {
   //начальная установка фокуса
   setFocus() {
     if(this.priemGridApi !== undefined && this.prodGridApi !== undefined) {
-      if (this.priemGridApi.getModel().getRowCount() > 0)
+      if (this.priemGridApi.getDisplayedRowCount() > 0)
         this.gridService.FocusCell(this.priemGridApi, GRID_END, this.focusCol)
       else {
-        if (this.prodGridApi.getModel().getRowCount() > 0)
+        if (this.prodGridApi.getDisplayedRowCount() > 0)
           this.gridService.FocusCell(this.prodGridApi, GRID_END, this.focusCol)
         else
           this.ppListRef?.nativeElement.focus()
@@ -368,7 +363,7 @@ export class PriemProdComponent {
     if (isKey_F1_F2_Enter_Delete(ek)) {
       if (isKey_Enter_Delete(ek)) {
         if (e.ctrlKey) {
-          this.onRowDoubleClicked($event)
+          this.onRowDoubleClicked()
         }
 
         if (ek === Enter)
@@ -426,7 +421,7 @@ export class PriemProdComponent {
   }
 
   //двойной клик в гриде
-  onRowDoubleClicked(event: RowDoubleClickedEvent<PriemProdModel>) {
+  onRowDoubleClicked() {
     const lsr = <PriemProdModel>this.gridService.lastSelectedRow
     this.formPriemProd.setValue(lsr)
     this.ppNewRec.setMode(false)
